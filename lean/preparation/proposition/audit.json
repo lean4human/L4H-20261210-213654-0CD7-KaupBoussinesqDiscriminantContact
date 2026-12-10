@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ascending list permits roots of either sign and allows a root at zero. The repeated eigenvalue of the companion matrix is a separate variable and can be anywhere on the real line.",
+      "clause": "sextic-family",
+      "conclusion": "The three conjuncts apply to every polynomial in the source family. Monicity and the degree are built into the six factors.",
+      "definitions": "The product contains one monic linear factor for each listed real root. The derivative jet evaluates the indicated iterated polynomial derivative at a real argument.",
+      "dependencies": "The family correspondence uses factorization of a monic polynomial with six distinct real roots and the ability to order a finite subset of the real line.",
+      "hypotheses": "Sections 4.1 and 4.4 give a monic polynomial of degree six and six distinct real roots. Strict increase expresses precisely the distinctness after ordering.",
+      "nonvacuity": "The six consecutive integers form a strictly increasing root list. The quantifier therefore includes concrete sextic Hamiltonians.",
+      "quantifiers": "The outer quantifier ranges over every real six-element root list with strictly increasing entries. Sorting the roots of any admissible monic sextic gives one such list.",
+      "scope_and_credit": "The assumptions are from Sections 4.1 and 4.4 of arXiv:2611.39065v1. They apply to the second sentence of Problem 21 and also provide the setting for its separate first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The companion relation and both potentials extend polynomially across the repeated-root curve. The ordered separation coordinates in the manuscript describe the interior where the two eigenvalues are distinct.",
+      "clause": "canonical-system",
+      "conclusion": "The discriminant is negative four times y. Substitution in the two original kinetic terms gives the ordered pair in levels, and the four components of vectorField are Hamilton’s equations for its first entry.",
+      "definitions": "The phase tuple contains w, z minus one quarter of w squared, p_w plus one half of w times p_z, and p_z. The canonical one-form becomes a times dw plus b times dy, so the transformed Hamiltonian time remains the time of h.",
+      "dependencies": "Reducing powers of the shifted spectral variable uses its square equal to negative y. Differentiating the first level in the transformed canonical coordinates yields the vector field with the stated signs and denominators.",
+      "hypotheses": "With the auxiliary polynomial equal to one, the companion relation reduces polynomial evaluation to a linear remainder. The coefficients in the original variables become the displayed odd and even jet expressions in the shifted variables.",
+      "nonvacuity": "The cotangent coordinate transformation is globally invertible. In particular the plane y equal to zero contains a phase point for each choice of the original first coordinate and both momenta.",
+      "quantifiers": "The coordinate and potential expressions apply at every real phase point for each sextic. The derivative condition is imposed at every time in the solution interval.",
+      "scope_and_credit": "The original companion matrix, kinetic terms and potentials are from Section 4.1 and the time convention is from Section 4.2. The regular coordinate and jet representations are the formalization of those data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier covers all boundary momenta, including both zero, and it permits the local solution on either side of the discriminant. A positive radius gives a genuine two-sided window.",
+      "clause": "wall-existence-and-germ",
+      "conclusion": "Existence fixes the full phase value at contact. Uniqueness fixes the time-parametrized trajectory locally up to shrinking both solution windows.",
+      "definitions": "The local window is an open interval centered at the contact time. Agreement as germs means equality on a smaller such interval contained in the domains of both solutions.",
+      "dependencies": "A polynomial vector field is locally Lipschitz on the finite-dimensional real phase space. Local existence and uniqueness are the ordinary differential equation obligations in this clause.",
+      "hypotheses": "The existence antecedent requires discriminant zero at the prescribed point. The comparison requires both positive windows and equality at the central phase point.",
+      "nonvacuity": "A boundary phase point is obtained by choosing a real value of w, setting the transformed second base coordinate to zero, and choosing any two finite momenta.",
+      "quantifiers": "Each phase point on the discriminant curve and every real time receive a positive-radius solution. Germ uniqueness then compares any two local solutions with the same value at that time.",
+      "scope_and_credit": "Problem 21 asks what happens at the discriminant curve. Existence and uniqueness in regular canonical coordinates specify the local continuation part of that question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every allowed interval accumulates at its finite open endpoint. Continuity of two continuations agreeing with the same incoming branch forces the same endpoint state, to which local germ uniqueness applies.",
+      "clause": "finite-one-sided-endpoint",
+      "conclusion": "A finite solution on a two-sided window agrees with the incoming trajectory on the overlap, hits the designated point of the base curve, and preserves the integral values from the incoming interval.",
+      "definitions": "The transformed base limit has coordinates wStar and zero. This is exactly the original base limit with second coordinate one quarter of the square of wStar.",
+      "dependencies": "The last two components of the vector field depend only on the base point. Its finite limit bounds the derivatives of both momenta near contact, giving finite one-sided limits needed for extension.",
+      "hypotheses": "The incoming trajectory solves the same Hamiltonian equation on its interval, stays in the closed real region and has the stated base limit. Its momenta are unrestricted at the endpoint.",
+      "nonvacuity": "The positive window intersects the incoming interval in a nonempty one-sided open interval. Thus equality on the overlap entails agreement arbitrarily close to the contact time.",
+      "quantifiers": "The clause quantifies over both endpoint orientations, open intervals with a finite other endpoint or an unbounded other end, all solution maps on those intervals and all proposed finite base limits.",
+      "scope_and_credit": "This is the finite base-contact interpretation of the second sentence of Problem 21 in the real-eigenvalue setup inherited from Section 4.2. The endpoint rule gives its original-coordinate meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Polynomial definitions give finite values at the contact phase point. The equalities cover the boundary itself and incoming intervals whose other end is unbounded.",
+      "clause": "integral-levels",
+      "conclusion": "Pair equality preserves the numeric value of each integral. The central value at contact ties the incoming interval and the continued window to the same joint level.",
+      "definitions": "The ordered levels pair consists of h and the commuting integral f. The first potential is added in h and the second potential is subtracted in f as in Section 4.1.",
+      "dependencies": "Constancy follows from Hamiltonian evolution and Poisson commutation using Proposition 3.2 and the signs in Section 4.1. Connected solution intervals allow the resulting constant values to be compared with the contact value.",
+      "hypotheses": "Each conservation statement refers to solutions of the vector field of h. Both the local trajectory and the incoming trajectory use the same polynomial and canonical data.",
+      "nonvacuity": "The ordered pair constrains two scalar values and is defined for every phase point. The local existence conjunct supplies trajectories on positive windows through boundary phase points.",
+      "quantifiers": "The second conjunct checks the values at every time of each local solution window. The endpoint clause also checks the values at every time of the whole incoming interval.",
+      "scope_and_credit": "The paper supplies the commuting integrals and asks about the trajectory at contact. The frozen target requires continuation on their original joint level as part of that local behavior.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd orders give opposite signs across contact. Order two gives the sign of the negative second derivative on both sides, and the positive order-four coefficient gives the real region on both sides. Every nonzero leading limit makes the contact isolated.",
+      "clause": "orders-and-sides",
+      "conclusion": "The four coefficients are negative four times the first transformed momentum, the negative second derivative, the second momentum times the third derivative divided by six, and the third derivative squared divided by 144.",
+      "definitions": "The leading condition is a punctured two-sided limit of the discriminant divided by the indicated time power, together with nonvanishing of the coefficient.",
+      "dependencies": "The polynomial Hamiltonian field gives the time derivatives through order four. Dividing the first nonzero derivative by its factorial gives the displayed Taylor coefficient. A nonzero limit determines the nearby sign by the parity of the power.",
+      "hypotheses": "The cases successively test the first transformed momentum, the second polynomial derivative at the repeated root and the second transformed momentum. Strictly ordered roots enforce nonvanishing of the third derivative when the second derivative is zero by Rolle interlacing.",
+      "nonvacuity": "The first momentum can be arbitrary at the wall, so the first-order case occurs on admissible initial data. The simple real roots of the second derivative permit the two higher-order branches at the corresponding wall points.",
+      "quantifiers": "The second main conjunct classifies every solution with a finite boundary value. The four implications partition the possible values of the two momenta and the second derivative at the repeated root.",
+      "scope_and_credit": "The arXiv source gives the contact question. The four cases are the proposed answer to its second sentence, with credit for the original question and system going to the three paper authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f619c4357e99e0afa931cce5d1dac5cac957a061b2de83d5395f3b0c487b848",
+  "repository": "lean4human/L4H-20261210-213654-0CD7-KaupBoussinesqDiscriminantContact",
+  "reviewer_operation": "site-review-hUnnNzmyWGG36fQtoWmqw4pF_-ogj9fblw8c9p1JbRA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence on PDF page 33 asks about a trajectory at the discriminant curve in the sextic system defined by Sections 4.1, 4.2 and 4.4. The clauses account for the full polynomial family, the canonical dynamics, every wall phase point, both orientations of finite real-side endpoints, conservation of the two levels and the leading contact asymptotics that decide the local sides. The preceding sentence asks independently for singularities and bifurcations of the system and has its own original locator. The authors receive credit for the question and the system, and the frozen four-order classification is the proposed answer.",
+  "source_digest": "7946e6b6b86b08d48a74a3b4868df9a49fa65659fc6b98f8d2ab52c009c426ac",
+  "target_id": "proposition"
+}
