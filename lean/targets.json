@@ -24,6 +24,30 @@
           "value": "这一分类判定分离特征值重合时发生穿越还是相切，并确定轨线在有限时刻到达曲线时能否在原积分值上唯一延拓。由此得到实特征值区域与复特征值区域如何在局部衔接的信息。"
         }
       },
+      "review": {
+        "boundary_cases": "The regular coordinates include points with repeated companion eigenvalues and arbitrary finite momenta. The incoming endpoint condition uses only the finite base limit. The contact analysis includes vanishing of the first momentum, the second polynomial derivative, and the second momentum.",
+        "correspondence": {
+          "conclusion": "The target specifies existence and uniqueness of local solution germs, finite continuation of incoming solutions on both original integral levels, and four possible orders and leading coefficients that determine the two sides of the contact.",
+          "correspondence": "The ordered root product covers the source polynomial family. The canonical coordinates realize the original Hamiltonian equations through the discriminant, and the leading limits encode the proposed trajectory behavior.",
+          "definitions": "Section 4.1 supplies the companion matrix, Hamiltonian and first integral. Section 4.2 fixes the Hamiltonian time and the real-eigenvalue region. The frozen phase coordinates use a canonical change regular on the curve.",
+          "hypotheses": "The system uses a real monic sextic with six distinct real roots and the auxiliary polynomial normalized to one. A finite incoming endpoint has a solution in the closed real region and a finite base limit on the curve.",
+          "reviewer": "site-review-hUnnNzmyWGG36fQtoWmqw4pF_-ogj9fblw8c9p1JbRA",
+          "scope": "This registration addresses the second sentence of Problem 21. Its first sentence asks separately for the singularities and bifurcations of the entire integrable system. Problem 22 asks for the separate complex-region analysis.",
+          "source_statement": "Bolsinov, Konyaev and Matveev ask what happens when a solution hits the discriminant curve in the second sentence of Problem 21, Section 4.4, PDF page 33 of arXiv:2611.39065v1."
+        },
+        "dependencies": "The correspondence uses the companion polynomial remainder, canonical Hamiltonian equations and the commuting integrals of Proposition 3.2. The proposed answer requires local ordinary differential equation theory, real-root interlacing and Taylor asymptotics.",
+        "domains": "The phase space is the real cotangent plane and solution time is real. The incoming branch may approach a finite endpoint from either direction, with an unbounded other end allowed.",
+        "evidence": {
+          "audit_sha256": "c3765ada77ae8e203b3fa26148f27329dce888938b3b2d3375cbda30ec94418a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f619c4357e99e0afa931cce5d1dac5cac957a061b2de83d5395f3b0c487b848"
+        },
+        "nonvacuity": "Strictly increasing six-tuples of real numbers exist, and the contact curve contains phase points with arbitrary momenta. Each positive local window meets both sides of its central time, and each allowed incoming interval approaches its indicated endpoint.",
+        "preparer": "site-publication-f807ead37a5032b58a42634795d85f73bc38575c",
+        "reviewer": "site-review-hUnnNzmyWGG36fQtoWmqw4pF_-ogj9fblw8c9p1JbRA",
+        "source_sha256": "7946e6b6b86b08d48a74a3b4868df9a49fa65659fc6b98f8d2ab52c009c426ac",
+        "target_digest": "7ef454a5af6e1b32737198780454f77b23d1dd272849dcaa6bc8bd8b9a8dcba7"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "f807ead37a5032b58a42634795d85f73bc38575c",
         "sha256": "7946e6b6b86b08d48a74a3b4868df9a49fa65659fc6b98f8d2ab52c009c426ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7ef454a5af6e1b32737198780454f77b23d1dd272849dcaa6bc8bd8b9a8dcba7"
     }
   }
