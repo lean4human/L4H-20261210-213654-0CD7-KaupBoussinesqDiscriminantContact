@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $c\\in\\mathbb R[\\lambda]$ be any monic polynomial of degree six with six distinct real roots.",
+      "id": "sextic-family",
+      "lean_fragment": "  let Phase := ℝ × ℝ × ℝ × ℝ\n  let linearFactor := fun (root : ℝ) => (Polynomial.X : Polynomial ℝ) - Polynomial.C root\n  let sextic := fun (roots : Fin 6 → ℝ) =>\n    linearFactor (roots 0) * linearFactor (roots 1) * linearFactor (roots 2) *\n      linearFactor (roots 3) * linearFactor (roots 4) * linearFactor (roots 5)\n  let jet := fun (c : Polynomial ℝ) (k : ℕ) (r : ℝ) =>\n    Polynomial.eval r (Nat.rec c (fun _ d => Polynomial.derivative d) k)\n  let wallRoot := fun (q : Phase) => -q.1 / 2\n  let g1 := fun (c : Polynomial ℝ) (q : Phase) =>\n    let y := q.2.1\n    let r := wallRoot q\n    jet c 1 r - y * jet c 3 r / 6 + y ^ 2 * jet c 5 r / 120\n  let g2 := fun (c : Polynomial ℝ) (q : Phase) =>\n    let y := q.2.1\n    let r := wallRoot q\n    jet c 0 r - y * jet c 2 r / 2 + y ^ 2 * jet c 4 r / 24 -\n      y ^ 3 * jet c 6 r / 720 - r * g1 c q\n  let levels := fun (c : Polynomial ℝ) (q : Phase) =>\n    let w := q.1\n    let y := q.2.1\n    let a := q.2.2.1\n    let b := q.2.2.2\n    (a * b + g1 c q, (-(a ^ 2) - w * a * b + y * b ^ 2) / 2 - g2 c q)\n  let discr := fun (q : Phase) => -4 * q.2.1\n  let vectorField := fun (c : Polynomial ℝ) (q : Phase) =>\n    let y := q.2.1\n    let r := wallRoot q\n    (q.2.2.2, q.2.2.1,\n      jet c 2 r / 2 - y * jet c 4 r / 12 + y ^ 2 * jet c 6 r / 240,\n      jet c 3 r / 6 - y * jet c 5 r / 60)\n  let solves := fun (c : Polynomial ℝ) (q : ℝ → Phase) (I : Set ℝ) =>\n    ∀ s ∈ I, HasDerivAt q (vectorField c (q s)) s\n  let window := fun (T ε : ℝ) => Set.Ioo (T - ε) (T + ε)\n  let leading := fun (q : ℝ → Phase) (T : ℝ) (order : ℕ) (coefficient : ℝ) =>\n    coefficient ≠ 0 ∧\n      Filter.Tendsto (fun s => discr (q s) / (s - T) ^ order)\n        (nhdsWithin T {s : ℝ | s ≠ T}) (nhds coefficient)\n  let classified := fun (c : Polynomial ℝ) (q : ℝ → Phase) (T : ℝ) =>\n    let r := wallRoot (q T)\n    let a := (q T).2.2.1\n    let b := (q T).2.2.2\n    (a ≠ 0 → leading q T 1 (-4 * a)) ∧\n    (a = 0 → jet c 2 r ≠ 0 → leading q T 2 (-(jet c 2 r))) ∧\n    (a = 0 → jet c 2 r = 0 → b ≠ 0 → leading q T 3 (b * jet c 3 r / 6)) ∧\n    (a = 0 → jet c 2 r = 0 → b = 0 → leading q T 4 ((jet c 3 r) ^ 2 / 144))\n  ∀ roots : Fin 6 → ℝ, StrictMono roots →\n    let c := sextic roots",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad c(M)=g_1 M+g_2 I,\\qquad \\Delta=w^2-4z.\n$$\nThe potentials $g_1,g_2$ are the coefficients of the remainder of $c(\\lambda)$ on division by $\\lambda^2+w\\lambda+z$. The Hamiltonian and its commuting first integral are\n$$\nh=p_w p_z+\\tfrac12 w p_z^2+g_1,\\qquad\nf=\\tfrac12\\bigl(-p_w^2-2wp_wp_z+(z-w^2)p_z^2\\bigr)-g_2.\n$$\nThe initial real-eigenvalue region is $\\Delta\\ge 0$. Its interior has ordered separation coordinates $\\lambda_{1,2}=(-w\\pm\\sqrt{\\Delta})/2$. Use the Hamiltonian time of $h$ as in Section 4.2.",
+      "id": "canonical-system",
+      "lean_fragment": "  let wallRoot := fun (q : Phase) => -q.1 / 2\n  let g1 := fun (c : Polynomial ℝ) (q : Phase) =>\n    let y := q.2.1\n    let r := wallRoot q\n    jet c 1 r - y * jet c 3 r / 6 + y ^ 2 * jet c 5 r / 120\n  let g2 := fun (c : Polynomial ℝ) (q : Phase) =>\n    let y := q.2.1\n    let r := wallRoot q\n    jet c 0 r - y * jet c 2 r / 2 + y ^ 2 * jet c 4 r / 24 -\n      y ^ 3 * jet c 6 r / 720 - r * g1 c q\n  let levels := fun (c : Polynomial ℝ) (q : Phase) =>\n    let w := q.1\n    let y := q.2.1\n    let a := q.2.2.1\n    let b := q.2.2.2\n    (a * b + g1 c q, (-(a ^ 2) - w * a * b + y * b ^ 2) / 2 - g2 c q)\n  let discr := fun (q : Phase) => -4 * q.2.1\n  let vectorField := fun (c : Polynomial ℝ) (q : Phase) =>\n    let y := q.2.1\n    let r := wallRoot q\n    (q.2.2.2, q.2.2.1,\n      jet c 2 r / 2 - y * jet c 4 r / 12 + y ^ 2 * jet c 6 r / 240,\n      jet c 3 r / 6 - y * jet c 5 r / 60)\n  let solves := fun (c : Polynomial ℝ) (q : ℝ → Phase) (I : Set ℝ) =>\n    ∀ s ∈ I, HasDerivAt q (vectorField c (q s)) s\n  let window := fun (T ε : ℝ) => Set.Ioo (T - ε) (T + ε)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that each wall phase point gives a local solution, unique as a germ,",
+      "id": "wall-existence-and-germ",
+      "lean_fragment": "    (∀ (hit : Phase) (T : ℝ), discr hit = 0 →\n      ∃ ε > 0, ∃ Q : ℝ → Phase,\n        solves c Q (window T ε) ∧ Q T = hit) ∧\n    (∀ (Q : ℝ → Phase) (T ε : ℝ), 0 < ε →\n      solves c Q (window T ε) → discr (Q T) = 0 →\n      classified c Q T ∧\n      (∀ s ∈ window T ε, levels c (Q s) = levels c (Q T)) ∧\n      (∀ (R : ℝ → Phase) (δ : ℝ), 0 < δ →\n        solves c R (window T δ) → R T = Q T →\n        ∃ ρ > 0, ρ ≤ ε ∧ ρ ≤ δ ∧ Set.EqOn Q R (window T ρ))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What happens when a solution reaches $\\Delta=0$? Determine how the phase trajectory continues locally and which side of $\\Delta=0$ its projection occupies on either side of the contact time. Include every finite contact in the original cotangent coordinates and every finite one-sided endpoint $T$ at which a solution in $\\Delta\\ge 0$ has base limit $(w_*,w_*^2/4)$. Determine whether such an endpoint admits a finite and unique local continuation for the same Hamiltonian system on the same two integral levels. No phase limit is assumed at a one-sided endpoint.",
+      "id": "finite-one-sided-endpoint",
+      "lean_fragment": "    (∀ (q : ℝ → Phase) (I : Set ℝ) (T wStar : ℝ),\n      ((∃ A < T, I = Set.Ioo A T) ∨ I = Set.Iio T ∨\n        (∃ B > T, I = Set.Ioo T B) ∨ I = Set.Ioi T) →\n      solves c q I →\n      (∀ s ∈ I, 0 ≤ discr (q s)) →\n      Filter.Tendsto (fun s => ((q s).1, (q s).2.1))\n        (nhdsWithin T I) (nhds (wStar, (0 : ℝ))) →\n      ∃ ε > 0, ∃ Q : ℝ → Phase,\n        solves c Q (window T ε) ∧ (Q T).1 = wStar ∧ discr (Q T) = 0 ∧\n        Set.EqOn Q q (I ∩ window T ε) ∧\n        (∀ s ∈ I, levels c (q s) = levels c (Q T)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether such an endpoint admits a finite and unique local continuation for the same Hamiltonian system on the same two integral levels.",
+      "id": "integral-levels",
+      "lean_fragment": "    (∀ (Q : ℝ → Phase) (T ε : ℝ), 0 < ε →\n      solves c Q (window T ε) → discr (Q T) = 0 →\n      classified c Q T ∧\n      (∀ s ∈ window T ε, levels c (Q s) = levels c (Q T)) ∧\n      (∀ (R : ℝ → Phase) (δ : ℝ), 0 < δ →\n        solves c R (window T δ) → R T = Q T →\n        ∃ ρ > 0, ρ ≤ ε ∧ ρ ≤ δ ∧ Set.EqOn Q R (window T ρ))) ∧\n    (∀ (q : ℝ → Phase) (I : Set ℝ) (T wStar : ℝ),\n      ((∃ A < T, I = Set.Ioo A T) ∨ I = Set.Iio T ∨\n        (∃ B > T, I = Set.Ioo T B) ∨ I = Set.Ioi T) →\n      solves c q I →\n      (∀ s ∈ I, 0 ≤ discr (q s)) →\n      Filter.Tendsto (fun s => ((q s).1, (q s).2.1))\n        (nhdsWithin T I) (nhds (wStar, (0 : ℝ))) →\n      ∃ ε > 0, ∃ Q : ℝ → Phase,\n        solves c Q (window T ε) ∧ (Q T).1 = wStar ∧ discr (Q T) = 0 ∧\n        Set.EqOn Q q (I ∩ window T ε) ∧\n        (∀ s ∈ I, levels c (q s) = levels c (Q T)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The proposed classification uses the data $r=-w(T)/2$, $a=p_w(T)+w(T)p_z(T)/2$ and $b=p_z(T)$. Show that each wall phase point gives a local solution, unique as a germ, and that every endpoint above admits such a continuation with both levels preserved. Show that $\\Delta(s)/(s-T)^k\\to L\\ne 0$ as $s\\to T$ through $s\\ne T$, with the following mutually exclusive and exhaustive cases.\n$$\n(k,L)=\n\\begin{cases}\n(1,-4a) & a\\ne 0,\\\\\n(2,-c''(r)) & a=0,\\ c''(r)\\ne 0,\\\\\n(3,b\\,c'''(r)/6) & a=0,\\ c''(r)=0,\\ b\\ne 0,\\\\\n(4,(c'''(r))^2/144) & a=0,\\ c''(r)=0,\\ b=0.\n\\end{cases}\n$$\nOdd orders cross the curve. At order two both sides have the sign of $-c''(r)$. At order four both sides lie in the real-eigenvalue region. Every contact is isolated.",
+      "id": "orders-and-sides",
+      "lean_fragment": "  let leading := fun (q : ℝ → Phase) (T : ℝ) (order : ℕ) (coefficient : ℝ) =>\n    coefficient ≠ 0 ∧\n      Filter.Tendsto (fun s => discr (q s) / (s - T) ^ order)\n        (nhdsWithin T {s : ℝ | s ≠ T}) (nhds coefficient)\n  let classified := fun (c : Polynomial ℝ) (q : ℝ → Phase) (T : ℝ) =>\n    let r := wallRoot (q T)\n    let a := (q T).2.2.1\n    let b := (q T).2.2.2\n    (a ≠ 0 → leading q T 1 (-4 * a)) ∧\n    (a = 0 → jet c 2 r ≠ 0 → leading q T 2 (-(jet c 2 r))) ∧\n    (a = 0 → jet c 2 r = 0 → b ≠ 0 → leading q T 3 (b * jet c 3 r / 6)) ∧\n    (a = 0 → jet c 2 r = 0 → b = 0 → leading q T 4 ((jet c 3 r) ^ 2 / 144))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f807ead37a5032b58a42634795d85f73bc38575c",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the finite wall contacts of the sextic reduction. It asks for unique solution germs, continuation from finite base limits with both integral values preserved, and the leading order and sign of every contact.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev posed the discriminant contact question in the second sentence of Problem 21 and specified the Hamiltonian system. The four contact orders and their coefficients are the proposed answer in the registration.",
+      "motivation": "Separation eigenvalues can coincide along a Hamiltonian trajectory. Determining the local continuation and whether the trajectory crosses the discriminant curve explains how the real and complex eigenvalue regions meet.",
+      "statement": "What happens when a solution reaches $\\Delta=0$? Determine how the phase trajectory continues locally and which side of $\\Delta=0$ its projection occupies on either side of the contact time. Include every finite contact in the original cotangent coordinates and every finite one-sided endpoint $T$ at which a solution in $\\Delta\\ge 0$ has base limit $(w_*,w_*^2/4)$. Determine whether such an endpoint admits a finite and unique local continuation for the same Hamiltonian system on the same two integral levels. No phase limit is assumed at a one-sided endpoint.\n\nThe proposed classification uses the data $r=-w(T)/2$, $a=p_w(T)+w(T)p_z(T)/2$ and $b=p_z(T)$. Show that each wall phase point gives a local solution, unique as a germ, and that every endpoint above admits such a continuation with both levels preserved. Show that $\\Delta(s)/(s-T)^k\\to L\\ne 0$ as $s\\to T$ through $s\\ne T$, with the following mutually exclusive and exhaustive cases.\n$$\n(k,L)=\n\\begin{cases}\n(1,-4a) & a\\ne 0,\\\\\n(2,-c''(r)) & a=0,\\ c''(r)\\ne 0,\\\\\n(3,b\\,c'''(r)/6) & a=0,\\ c''(r)=0,\\ b\\ne 0,\\\\\n(4,(c'''(r))^2/144) & a=0,\\ c''(r)=0,\\ b=0.\n\\end{cases}\n$$\nOdd orders cross the curve. At order two both sides have the sign of $-c''(r)$. At order four both sides lie in the real-eigenvalue region. Every contact is isolated.",
+      "title": "Discriminant contact in the Kaup–Boussinesq reduction"
+    },
+    "zh": {
+      "contribution": "形式化目标刻画六次多项式约化系统在有限时间到达判别式曲线的情形，要求证明解芽唯一、仅由有限底空间极限得到保留两个积分值的局部延拓，并确定每种接触的阶数和首项符号。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫在第 21 题第二句提出判别式曲线接触问题，并在同篇论文中给出哈密顿系统。四种接触阶数及其首项系数是本次登记提出的答案。",
+      "motivation": "分离特征值可能沿哈密顿轨线发生重合。判定轨线到达判别式曲线后如何延拓、何时穿越曲线，可以说明实特征值区和复特征值区在局部如何衔接。",
+      "statement": "解到达 $\\Delta=0$ 时会发生什么？确定相轨线如何局部延拓，以及接触时刻前后其投影各位于 $\\Delta=0$ 的哪一侧。涵盖在原余切坐标中一切有限接触，也涵盖 $\\Delta\\ge 0$ 内的解在有限单侧端点 $T$ 以 $(w_*,w_*^2/4)$ 为底空间极限的情形。确定这类端点能否在同一哈密顿系统和同一对积分值下作有限、唯一的局部延拓。对单侧端点的相空间极限不作预设。\n\n拟检验的分类使用曲线上的数据 $r=-w(T)/2$、$a=p_w(T)+w(T)p_z(T)/2$ 和 $b=p_z(T)$。证明每个曲线上方的相点都给出局部解，且解芽唯一。证明上述每个单侧端点都具有这种延拓，且保持两个积分值。证明当 $s\\to T$ 且 $s\\ne T$ 时，$\\Delta(s)/(s-T)^k\\to L\\ne 0$，其中 $(k,L)$ 由下列互斥且穷尽的情形给定。\n$$\n(k,L)=\n\\begin{cases}\n(1,-4a) & a\\ne 0,\\\\\n(2,-c''(r)) & a=0,\\ c''(r)\\ne 0,\\\\\n(3,b\\,c'''(r)/6) & a=0,\\ c''(r)=0,\\ b\\ne 0,\\\\\n(4,(c'''(r))^2/144) & a=0,\\ c''(r)=0,\\ b=0.\n\\end{cases}\n$$\n奇数阶接触穿越曲线。二阶接触两侧的符号均为 $-c''(r)$ 的符号。四阶接触两侧均在实特征值区。每次接触都是孤立的。",
+      "title": "Kaup–Boussinesq 约化系统的判别式曲线接触"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-213654-0CD7-KaupBoussinesqDiscriminantContact",
+  "review_scope": {
+    "boundary_cases": "The regular coordinates include points with repeated companion eigenvalues and arbitrary finite momenta. The incoming endpoint condition uses only the finite base limit. The contact analysis includes vanishing of the first momentum, the second polynomial derivative, and the second momentum.",
+    "correspondence": {
+      "conclusion": "The target specifies existence and uniqueness of local solution germs, finite continuation of incoming solutions on both original integral levels, and four possible orders and leading coefficients that determine the two sides of the contact.",
+      "correspondence": "The ordered root product covers the source polynomial family. The canonical coordinates realize the original Hamiltonian equations through the discriminant, and the leading limits encode the proposed trajectory behavior.",
+      "definitions": "Section 4.1 supplies the companion matrix, Hamiltonian and first integral. Section 4.2 fixes the Hamiltonian time and the real-eigenvalue region. The frozen phase coordinates use a canonical change regular on the curve.",
+      "hypotheses": "The system uses a real monic sextic with six distinct real roots and the auxiliary polynomial normalized to one. A finite incoming endpoint has a solution in the closed real region and a finite base limit on the curve.",
+      "reviewer": "site-review-hUnnNzmyWGG36fQtoWmqw4pF_-ogj9fblw8c9p1JbRA",
+      "scope": "This registration addresses the second sentence of Problem 21. Its first sentence asks separately for the singularities and bifurcations of the entire integrable system. Problem 22 asks for the separate complex-region analysis.",
+      "source_statement": "Bolsinov, Konyaev and Matveev ask what happens when a solution hits the discriminant curve in the second sentence of Problem 21, Section 4.4, PDF page 33 of arXiv:2611.39065v1."
+    },
+    "dependencies": "The correspondence uses the companion polynomial remainder, canonical Hamiltonian equations and the commuting integrals of Proposition 3.2. The proposed answer requires local ordinary differential equation theory, real-root interlacing and Taylor asymptotics.",
+    "domains": "The phase space is the real cotangent plane and solution time is real. The incoming branch may approach a finite endpoint from either direction, with an unbounded other end allowed.",
+    "nonvacuity": "Strictly increasing six-tuples of real numbers exist, and the contact curve contains phase points with arbitrary momenta. Each positive local window meets both sides of its central time, and each allowed incoming interval approaches its indicated endpoint.",
+    "preparer": "site-publication-f807ead37a5032b58a42634795d85f73bc38575c",
+    "reviewer": "site-review-hUnnNzmyWGG36fQtoWmqw4pF_-ogj9fblw8c9p1JbRA",
+    "source_sha256": "7946e6b6b86b08d48a74a3b4868df9a49fa65659fc6b98f8d2ab52c009c426ac",
+    "target_digest": "7ef454a5af6e1b32737198780454f77b23d1dd272849dcaa6bc8bd8b9a8dcba7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 4.4, PDF page 33, Problem 21, second sentence. Definitions in Sections 4.1 and 4.2, PDF pages 27–29.",
+    "path": "README.md",
+    "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev pose the question and specify the system in Section 4.4, using the separation equations of Section 4.2. The local classification is derived from these equations for this registration.",
+    "revision": "f807ead37a5032b58a42634795d85f73bc38575c",
+    "sha256": "7946e6b6b86b08d48a74a3b4868df9a49fa65659fc6b98f8d2ab52c009c426ac"
+  },
+  "source_digest": "7946e6b6b86b08d48a74a3b4868df9a49fa65659fc6b98f8d2ab52c009c426ac",
+  "sources": {
+    "README.md": {
+      "sha256": "7946e6b6b86b08d48a74a3b4868df9a49fa65659fc6b98f8d2ab52c009c426ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n  let Phase := ℝ × ℝ × ℝ × ℝ\n  let linearFactor := fun (root : ℝ) => (Polynomial.X : Polynomial ℝ) - Polynomial.C root\n  let sextic := fun (roots : Fin 6 → ℝ) =>\n    linearFactor (roots 0) * linearFactor (roots 1) * linearFactor (roots 2) *\n      linearFactor (roots 3) * linearFactor (roots 4) * linearFactor (roots 5)\n  let jet := fun (c : Polynomial ℝ) (k : ℕ) (r : ℝ) =>\n    Polynomial.eval r (Nat.rec c (fun _ d => Polynomial.derivative d) k)\n  let wallRoot := fun (q : Phase) => -q.1 / 2\n  let g1 := fun (c : Polynomial ℝ) (q : Phase) =>\n    let y := q.2.1\n    let r := wallRoot q\n    jet c 1 r - y * jet c 3 r / 6 + y ^ 2 * jet c 5 r / 120\n  let g2 := fun (c : Polynomial ℝ) (q : Phase) =>\n    let y := q.2.1\n    let r := wallRoot q\n    jet c 0 r - y * jet c 2 r / 2 + y ^ 2 * jet c 4 r / 24 -\n      y ^ 3 * jet c 6 r / 720 - r * g1 c q\n  let levels := fun (c : Polynomial ℝ) (q : Phase) =>\n    let w := q.1\n    let y := q.2.1\n    let a := q.2.2.1\n    let b := q.2.2.2\n    (a * b + g1 c q, (-(a ^ 2) - w * a * b + y * b ^ 2) / 2 - g2 c q)\n  let discr := fun (q : Phase) => -4 * q.2.1\n  let vectorField := fun (c : Polynomial ℝ) (q : Phase) =>\n    let y := q.2.1\n    let r := wallRoot q\n    (q.2.2.2, q.2.2.1,\n      jet c 2 r / 2 - y * jet c 4 r / 12 + y ^ 2 * jet c 6 r / 240,\n      jet c 3 r / 6 - y * jet c 5 r / 60)\n  let solves := fun (c : Polynomial ℝ) (q : ℝ → Phase) (I : Set ℝ) =>\n    ∀ s ∈ I, HasDerivAt q (vectorField c (q s)) s\n  let window := fun (T ε : ℝ) => Set.Ioo (T - ε) (T + ε)\n  let leading := fun (q : ℝ → Phase) (T : ℝ) (order : ℕ) (coefficient : ℝ) =>\n    coefficient ≠ 0 ∧\n      Filter.Tendsto (fun s => discr (q s) / (s - T) ^ order)\n        (nhdsWithin T {s : ℝ | s ≠ T}) (nhds coefficient)\n  let classified := fun (c : Polynomial ℝ) (q : ℝ → Phase) (T : ℝ) =>\n    let r := wallRoot (q T)\n    let a := (q T).2.2.1\n    let b := (q T).2.2.2\n    (a ≠ 0 → leading q T 1 (-4 * a)) ∧\n    (a = 0 → jet c 2 r ≠ 0 → leading q T 2 (-(jet c 2 r))) ∧\n    (a = 0 → jet c 2 r = 0 → b ≠ 0 → leading q T 3 (b * jet c 3 r / 6)) ∧\n    (a = 0 → jet c 2 r = 0 → b = 0 → leading q T 4 ((jet c 3 r) ^ 2 / 144))\n  ∀ roots : Fin 6 → ℝ, StrictMono roots →\n    let c := sextic roots\n    (∀ (hit : Phase) (T : ℝ), discr hit = 0 →\n      ∃ ε > 0, ∃ Q : ℝ → Phase,\n        solves c Q (window T ε) ∧ Q T = hit) ∧\n    (∀ (Q : ℝ → Phase) (T ε : ℝ), 0 < ε →\n      solves c Q (window T ε) → discr (Q T) = 0 →\n      classified c Q T ∧\n      (∀ s ∈ window T ε, levels c (Q s) = levels c (Q T)) ∧\n      (∀ (R : ℝ → Phase) (δ : ℝ), 0 < δ →\n        solves c R (window T δ) → R T = Q T →\n        ∃ ρ > 0, ρ ≤ ε ∧ ρ ≤ δ ∧ Set.EqOn Q R (window T ρ))) ∧\n    (∀ (q : ℝ → Phase) (I : Set ℝ) (T wStar : ℝ),\n      ((∃ A < T, I = Set.Ioo A T) ∨ I = Set.Iio T ∨\n        (∃ B > T, I = Set.Ioo T B) ∨ I = Set.Ioi T) →\n      solves c q I →\n      (∀ s ∈ I, 0 ≤ discr (q s)) →\n      Filter.Tendsto (fun s => ((q s).1, (q s).2.1))\n        (nhdsWithin T I) (nhds (wStar, (0 : ℝ))) →\n      ∃ ε > 0, ∃ Q : ℝ → Phase,\n        solves c Q (window T ε) ∧ (Q T).1 = wStar ∧ discr (Q T) = 0 ∧\n        Set.EqOn Q q (I ∩ window T ε) ∧\n        (∀ s ∈ I, levels c (q s) = levels c (Q T)))\n)\n",
+    "state": "preparing",
+    "target_digest": "7ef454a5af6e1b32737198780454f77b23d1dd272849dcaa6bc8bd8b9a8dcba7"
+  },
+  "target_id": "proposition"
+}
